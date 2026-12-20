@@ -94,3 +94,27 @@ CDN at runtime).
 
 Uploads are validated server-side by MIME type **and** magic bytes, and
 served at `/uploads/`.
+
+## ChainlySSO profile sync (live demo)
+
+The live demo at https://zmsg.my.id/social-feed/ syncs its profile with
+[ChainlySSO](https://zmsg.my.id/chainlysso/), the shared identity for the
+Chainly ecosystem (client: `/chainlyid/chainlysso.js`, same-origin
+localStorage session `chainlysso.session.v1`):
+
+- Display name, profile photo, and handle (derived from the account email)
+  follow the ChainlySSO account across the profile page, sidebar, composer,
+  own posts, and comments. Changes made in the ChainlySSO portal appear live
+  in an open Social Feed tab via the `storage` event — no reload needed.
+- Editing the display name or photo in Social Feed writes back through
+  `ChainlySSO.updateProfile(...)`, so the portal and other Chainly demos see
+  the same identity. Bio and cover remain Social-Feed-local.
+- Signed out, Social Feed shows a guest state: browsing works, posting and
+  profile editing are disabled until you sign in with ChainlySSO.
+- The profile page shows a "Tersinkron dengan ChainlySSO" badge, last-synced
+  time, a "Sinkronkan sekarang" (sync now) button, and a link to the portal.
+  A pre-existing local profile can be imported into ChainlySSO when the SSO
+  profile is still at its default.
+
+Sync is same-browser only (static hosting, no backend session), like the rest
+of the ChainlySSO demo ecosystem.
