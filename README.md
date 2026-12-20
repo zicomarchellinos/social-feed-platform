@@ -118,3 +118,30 @@ localStorage session `chainlysso.session.v1`):
 
 Sync is same-browser only (static hosting, no backend session), like the rest
 of the ChainlySSO demo ecosystem.
+
+## Live demo updates (2026-12-20)
+
+The static demo at https://zmsg.my.id/social-feed/ gained:
+
+- **Verified badge**: blue check next to the display name everywhere,
+  earned from ChainlySSO security state (TOTP 2FA enabled or a registered
+  passkey), with a criteria checklist and "Minta verifikasi" flow in the
+  profile. Seeded demo accounts show the badge too.
+- **Short video upload**: MP4/WebM/MOV up to 50 MB / 3 minutes (60s
+  recommended), preview with cover-frame capture, vertical 9:16 player
+  with muted autoplay in viewport, tap play/pause, mute, fullscreen,
+  view counts, and camera recording via MediaRecorder. Videos persist in
+  IndexedDB in the same browser; deleting a post removes the blob.
+- **24-hour stories**: create photo/video/text stories with background
+  colors and stickers, full-screen viewer with segment progress, tap
+  navigation, hold-to-pause, reply and like, viewer list, automatic
+  expiry after 24 hours.
+- **Live streaming (demo)**: go live with camera/mic (flip, mute, camera
+  toggle), simulated audience viewers/comments/hearts, end-of-live
+  summary, and save the replay as a short video post. Demo live sessions
+  can be watched from the story row. There is no media server, so the
+  broadcast is local preview plus simulated audience, not cross-device.
+- **Threads-style UI**: white/black monochrome design, text-first feed
+  with thread lines, repost action, "Mulai thread…" composer, Threads
+  profile with Thread/Balasan/Media tabs, mobile bottom nav with center
+  create button, and a persisted dark mode toggle.
